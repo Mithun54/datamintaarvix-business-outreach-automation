@@ -1,0 +1,1250 @@
+{
+    "name": "Integration Google Sheets, Make AI Toolkit, Gmail",
+    "flow": [
+        {
+            "id": 1,
+            "module": "google-sheets:watchRows",
+            "version": 2,
+            "parameters": {
+                "__IMTCONN__": 13427632,
+                "mode": "fromAll",
+                "includesHeaders": true,
+                "limit": 2,
+                "valueRenderOption": "FORMATTED_VALUE",
+                "dateTimeRenderOption": "FORMATTED_STRING",
+                "spreadsheetId": "1LRBH7R0H83yie239pqWFaAA8YiIKl0dRnJOah3Cx3QU",
+                "sheetId": "Business Leads",
+                "tableFirstRow": "A1:Z1"
+            },
+            "mapper": {},
+            "metadata": {
+                "designer": {
+                    "x": 0,
+                    "y": 150,
+                    "name": "Watch New Leads"
+                },
+                "setupValidation": {
+                    "version": 1,
+                    "configuration": "b792e6866469f846",
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    }
+                },
+                "restore": {
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "label": "Mithun's Google connectionmithunmessi39@gmail.com",
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google"
+                            }
+                        },
+                        "mode": {
+                            "label": "Select from all"
+                        },
+                        "includesHeaders": {
+                            "label": "Yes"
+                        },
+                        "valueRenderOption": {
+                            "mode": "chose",
+                            "label": "Formatted value"
+                        },
+                        "dateTimeRenderOption": {
+                            "mode": "chose",
+                            "label": "Formatted string"
+                        },
+                        "sheetId": {
+                            "label": "Business Leads"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google",
+                        "label": "Connection",
+                        "required": true
+                    },
+                    {
+                        "name": "mode",
+                        "type": "select",
+                        "label": "Search Method",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "select",
+                                "fromAll",
+                                "map"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "includesHeaders",
+                        "type": "select",
+                        "label": "Table contains headers",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                true,
+                                false
+                            ]
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "type": "uinteger",
+                        "label": "Limit",
+                        "required": true
+                    },
+                    {
+                        "name": "valueRenderOption",
+                        "type": "select",
+                        "label": "Value render option",
+                        "validate": {
+                            "enum": [
+                                "FORMATTED_VALUE",
+                                "UNFORMATTED_VALUE",
+                                "FORMULA"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "dateTimeRenderOption",
+                        "type": "select",
+                        "label": "Date and time render option",
+                        "validate": {
+                            "enum": [
+                                "SERIAL_NUMBER",
+                                "FORMATTED_STRING"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "spreadsheetId",
+                        "type": "text",
+                        "label": "Spreadsheet ID",
+                        "required": true
+                    },
+                    {
+                        "name": "sheetId",
+                        "type": "select",
+                        "label": "Sheet Name",
+                        "required": true
+                    },
+                    {
+                        "name": "tableFirstRow",
+                        "type": "text",
+                        "label": "Row with headers",
+                        "required": true
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "__ROW_NUMBER__",
+                        "label": "Row number",
+                        "type": "number"
+                    },
+                    {
+                        "name": "__SPREADSHEET_ID__",
+                        "label": "Spreadsheet ID",
+                        "type": "text"
+                    },
+                    {
+                        "name": "__SHEET__",
+                        "label": "Sheet",
+                        "type": "text"
+                    },
+                    {
+                        "name": "0",
+                        "label": "Business Name (A)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "1",
+                        "label": "Email Address (B)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "2",
+                        "label": "Phone Number (C)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "3",
+                        "label": "Website (D)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "4",
+                        "label": "Business Category (E)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "5",
+                        "label": "Location (F)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "6",
+                        "label": "Email Status (G)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "7",
+                        "label": "Email Sent Date (H)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "8",
+                        "label": "Follow-up Status (I)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "9",
+                        "label": "Notes (J)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "10",
+                        "label": "(K)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "11",
+                        "label": "(L)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "12",
+                        "label": "(M)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "13",
+                        "label": "(N)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "14",
+                        "label": "(O)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "15",
+                        "label": "(P)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "16",
+                        "label": "(Q)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "17",
+                        "label": "(R)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "18",
+                        "label": "(S)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "19",
+                        "label": "(T)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "20",
+                        "label": "(U)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "21",
+                        "label": "(V)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "22",
+                        "label": "(W)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "23",
+                        "label": "(X)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "24",
+                        "label": "(Y)",
+                        "type": "text"
+                    },
+                    {
+                        "name": "25",
+                        "label": "(Z)",
+                        "type": "text"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 2,
+            "module": "ai-tools:Ask",
+            "version": 2,
+            "parameters": {
+                "makeConnectionId": 13426923,
+                "model": "small"
+            },
+            "filter": {
+                "name": "Eligible new lead",
+                "conditions": [
+                    [
+                        {
+                            "a": "{{1.`1`}}",
+                            "o": "exist",
+                            "b": null
+                        },
+                        {
+                            "a": "{{1.`6`}}",
+                            "o": "text:notequal",
+                            "b": "Do Not Contact"
+                        },
+                        {
+                            "a": "{{1.`6`}}",
+                            "o": "text:notequal",
+                            "b": "Sent"
+                        }
+                    ]
+                ]
+            },
+            "mapper": {
+                "input": "Write exactly one short personalized introductory paragraph (2 to 3 sentences) about how Datamintaarvix Private Limited's technology services may benefit this specific business.\n\nBusiness name: {{1.`0`}}\nBusiness category: {{1.`4`}}\nLocation: {{1.`5`}}\nWebsite: {{ifempty(1.`3`; \"not provided\")}}\n\nUse the available business details carefully and do not make unsupported claims. You may refer naturally to relevant technology capabilities, but do not create a services list. Return only the single paragraph, with no greeting, no subject line, no heading, no bullet points, no call-to-action, no meeting or consultation invitation, no discussion request, no email-exchange invitation, no sign-off, no signature, no company contact details, and no extra paragraphs."
+            },
+            "metadata": {
+                "designer": {
+                    "x": 300,
+                    "y": 150,
+                    "name": "Generate Proposal"
+                },
+                "restore": {
+                    "parameters": {
+                        "makeConnectionId": {
+                            "label": "Make's AI Provider (default)"
+                        },
+                        "model": {
+                            "mode": "chose",
+                            "label": "Small",
+                            "nested": []
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "makeConnectionId",
+                        "type": "account:ai-provider,openai-gpt-3,anthropic-claude,gemini-ai-q9zyjp,ai-agent-foundry-openai,ai-agent-foundry-non-openai,mistral-ai,cohere,groq,ai-agent-xai,amazon-bedrock,ai-agent-openai-compatible",
+                        "label": "Connection",
+                        "required": true
+                    },
+                    {
+                        "name": "model",
+                        "type": "select",
+                        "label": "Model",
+                        "required": true,
+                        "mappable": true,
+                        "grouped": true,
+                        "forceReload": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "input",
+                        "type": "text",
+                        "label": "Text",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3,
+            "module": "google-email:sendAnEmail",
+            "version": 4,
+            "parameters": {
+                "__IMTCONN__": 13460402
+            },
+            "mapper": {
+                "to": [
+                    "{{1.`1`}}"
+                ],
+                "subject": "Technology Solutions Proposal for {{1.`0`}}",
+                "bodyType": "rawHtml",
+                "content": "<div style=\"margin:0;padding:0;background-color:#F0F6FF;font-family:Arial,Helvetica,sans-serif;color:#263445;line-height:1.6;\"><table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" style=\"width:100%;border-collapse:collapse;background-color:#F0F6FF;\"><tr><td align=\"center\" style=\"padding:24px 12px;\"><table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" style=\"width:100%;max-width:680px;border-collapse:collapse;background-color:#FFFFFF;\"><tr><td style=\"padding:30px 28px;background-color:#1455A0;color:#FFFFFF;\"><div style=\"font-size:24px;line-height:1.25;font-weight:700;letter-spacing:0.4px;\">DATAMINTAARVIX PRIVATE LIMITED</div><div style=\"margin-top:10px;font-size:18px;line-height:1.4;font-weight:600;\">Technology Solutions Proposal</div><div style=\"margin-top:6px;font-size:14px;line-height:1.5;color:#EAF2FF;\">Technology that moves your business forward.</div></td></tr><tr><td style=\"height:5px;background-color:#102A43;font-size:0;line-height:0;\">&nbsp;</td></tr><tr><td style=\"padding:34px 28px 30px;background-color:#FFFFFF;\"><p style=\"margin:0 0 20px;font-size:16px;line-height:1.6;color:#263445;\">Dear {{1.`0`}} Team,</p><div style=\"margin:0 0 28px;padding:20px 20px 4px;background-color:#FFFFFF;border:1px solid #DCE6F2;border-left:4px solid #1455A0;font-size:15px;line-height:1.7;color:#263445;white-space:pre-line;\">{{2.answer}}</div><h2 style=\"margin:0 0 16px;color:#102A43;font-size:19px;line-height:1.4;letter-spacing:0.2px;\">OUR TECHNOLOGY SOLUTIONS</h2><div style=\"margin:0 0 28px;padding:22px 22px 12px;background-color:#F0F6FF;border:1px solid #DCE6F2;\"><ul style=\"margin:0;padding-left:22px;color:#263445;font-size:15px;line-height:1.7;\"><li style=\"margin:0 0 8px;\">Website &amp; Application Development</li><li style=\"margin:0 0 8px;\">Custom Software Solutions</li><li style=\"margin:0 0 8px;\">CRM &amp; ERP Development</li><li style=\"margin:0 0 8px;\">AI-Powered Automation</li><li style=\"margin:0 0 8px;\">Business Process Automation</li><li style=\"margin:0 0 8px;\">Digital Transformation</li></ul></div><p style=\"margin:0 0 24px;font-size:15px;line-height:1.7;color:#263445;\">Our solutions are designed to help businesses improve their digital presence, streamline operations, reduce manual effort and build a stronger foundation for sustainable growth.</p><p style=\"margin:0;font-size:15px;line-height:1.7;color:#263445;\">Best Regards,<br><strong>Datamintaarvix Private Limited</strong><br>Email: <a href=\"mailto:alroy.datamintaarvix@gmail.com\" style=\"color:#1455A0;text-decoration:none;\">alroy.datamintaarvix@gmail.com</a><br>Phone: 9632564395</p></td></tr><tr><td style=\"padding:18px 28px;background-color:#102A43;color:#DCE6F2;font-size:12px;line-height:1.5;text-align:center;\">Technology that moves your business forward.</td></tr></table></td></tr></table></div>",
+                "from": "info@datamintaarvix.com",
+                "cc": [
+                    "alroy.datamintaarvix@gmail.com"
+                ]
+            },
+            "metadata": {
+                "designer": {
+                    "x": 600,
+                    "y": 150,
+                    "name": "Send Proposal"
+                },
+                "restore": {
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "label": "Mithun's Gmail connection"
+                        }
+                    },
+                    "expect": {
+                        "bodyType": {
+                            "mode": "chose",
+                            "label": "Raw HTML",
+                            "nested": [
+                                {
+                                    "help": "You can use complete HTML code.",
+                                    "name": "content",
+                                    "type": "text",
+                                    "label": "Content"
+                                }
+                            ]
+                        },
+                        "from": {
+                            "mode": "edit"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google-email",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "to",
+                        "spec": {
+                            "type": "email",
+                            "label": "Recipient email address",
+                            "required": true,
+                            "validate": true
+                        },
+                        "type": "array",
+                        "label": "To",
+                        "labels": {
+                            "add": "Add recipient",
+                            "edit": "Edit recipient"
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "subject",
+                        "type": "text",
+                        "label": "Subject"
+                    },
+                    {
+                        "name": "bodyType",
+                        "type": "select",
+                        "label": "Body type",
+                        "mappable": false,
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "rawHtml",
+                                "collection"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "content",
+                        "type": "text",
+                        "label": "Content"
+                    },
+                    {
+                        "name": "attachments",
+                        "spec": {
+                            "spec": [
+                                {
+                                    "name": "filename",
+                                    "type": "filename",
+                                    "label": "File name",
+                                    "required": true,
+                                    "semantic": "file:name"
+                                },
+                                {
+                                    "name": "data",
+                                    "type": "buffer",
+                                    "label": "Data",
+                                    "required": true,
+                                    "semantic": "file:data"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Attachment"
+                        },
+                        "type": "array",
+                        "label": "Attachments",
+                        "labels": {
+                            "add": "Add attachment",
+                            "edit": "Edit attachment"
+                        }
+                    },
+                    {
+                        "name": "from",
+                        "type": "select",
+                        "label": "From",
+                        "dynamic": true,
+                        "advanced": true
+                    },
+                    {
+                        "name": "cc",
+                        "spec": {
+                            "type": "email",
+                            "label": "Recipient email address"
+                        },
+                        "type": "array",
+                        "label": "CC recipients",
+                        "labels": {
+                            "add": "Add CC recipient",
+                            "edit": "Edit CC recipient"
+                        },
+                        "advanced": true,
+                        "validate": false
+                    },
+                    {
+                        "name": "bcc",
+                        "spec": {
+                            "type": "email",
+                            "label": "Recipient email address"
+                        },
+                        "type": "array",
+                        "label": "BCC recipients",
+                        "labels": {
+                            "add": "Add BCC recipient",
+                            "edit": "Edit BCC recipient"
+                        },
+                        "advanced": true,
+                        "validate": false
+                    },
+                    {
+                        "name": "emailHeaders",
+                        "spec": {
+                            "spec": [
+                                {
+                                    "name": "key",
+                                    "type": "text",
+                                    "label": "Key",
+                                    "required": true
+                                },
+                                {
+                                    "name": "value",
+                                    "type": "text",
+                                    "label": "Value"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Email header"
+                        },
+                        "type": "array",
+                        "label": "Additional email headers",
+                        "labels": {
+                            "add": "Add email header"
+                        },
+                        "advanced": true
+                    }
+                ]
+            },
+            "onerror": [
+                {
+                    "id": 5,
+                    "module": "google-sheets:updateRow",
+                    "version": 2,
+                    "parameters": {
+                        "__IMTCONN__": 13427632
+                    },
+                    "mapper": {
+                        "mode": "map",
+                        "valueInputOption": "USER_ENTERED",
+                        "spreadsheetId": "{{1.`__SPREADSHEET_ID__`}}",
+                        "sheetId": "{{1.`__SHEET__`}}",
+                        "rowNumber": "{{1.`__ROW_NUMBER__`}}",
+                        "tableFirstRow": "A1:Z1",
+                        "values": {
+                            "6": "Failed"
+                        }
+                    },
+                    "metadata": {
+                        "designer": {
+                            "x": 900,
+                            "y": 300,
+                            "name": "Mark Failed"
+                        },
+                        "restore": {
+                            "parameters": {
+                                "__IMTCONN__": {
+                                    "label": "Mithun's Google connection"
+                                }
+                            },
+                            "expect": {
+                                "mode": {
+                                    "mode": "chose",
+                                    "label": "Enter manually",
+                                    "nested": [
+                                        {
+                                            "help": "A spreadsheet ID can be extracted from its URL.\nFor example, the spreadsheet ID in the URL `https://docs.google.com/spreadsheets/d/abc1234567/edit#gid=0`  is `abc1234567`",
+                                            "name": "spreadsheetId",
+                                            "type": "text",
+                                            "label": "Spreadsheet ID",
+                                            "required": true
+                                        },
+                                        {
+                                            "help": "Enter a sheet name.",
+                                            "name": "sheetId",
+                                            "type": "text",
+                                            "label": "Sheet Name",
+                                            "required": true
+                                        },
+                                        {
+                                            "help": "Enter the row number.",
+                                            "name": "rowNumber",
+                                            "type": "uinteger",
+                                            "label": "Row number",
+                                            "required": true
+                                        },
+                                        {
+                                            "help": "Please select the column range you want to work with.",
+                                            "name": "tableFirstRow",
+                                            "type": "select",
+                                            "label": "Column range",
+                                            "options": [
+                                                {
+                                                    "label": "A-Z",
+                                                    "value": "A1:Z1",
+                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                },
+                                                {
+                                                    "label": "A-BZ",
+                                                    "value": "A1:BZ1",
+                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                },
+                                                {
+                                                    "label": "A-CZ",
+                                                    "value": "A1:CZ1",
+                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                },
+                                                {
+                                                    "label": "A-DZ",
+                                                    "value": "A1:DZ1",
+                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                },
+                                                {
+                                                    "label": "A-MZ",
+                                                    "value": "A1:MZ1",
+                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                },
+                                                {
+                                                    "label": "A-ZZ",
+                                                    "value": "A1:ZZ1",
+                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                }
+                                            ],
+                                            "mappable": false,
+                                            "required": true
+                                        }
+                                    ]
+                                },
+                                "tableFirstRow": {
+                                    "mode": "chose",
+                                    "label": "A-Z",
+                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                },
+                                "valueInputOption": {
+                                    "mode": "chose",
+                                    "label": "User entered"
+                                }
+                            }
+                        },
+                        "parameters": [
+                            {
+                                "name": "__IMTCONN__",
+                                "type": "account:google",
+                                "label": "Connection",
+                                "required": true
+                            }
+                        ],
+                        "expect": [
+                            {
+                                "name": "mode",
+                                "type": "select",
+                                "label": "Search Method",
+                                "default": "select",
+                                "mappable": false,
+                                "required": true,
+                                "validate": {
+                                    "enum": [
+                                        "select",
+                                        "fromAll",
+                                        "map"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "spreadsheetId",
+                                "type": "text",
+                                "label": "Spreadsheet ID",
+                                "required": true
+                            },
+                            {
+                                "name": "sheetId",
+                                "type": "text",
+                                "label": "Sheet Name",
+                                "required": true
+                            },
+                            {
+                                "name": "rowNumber",
+                                "type": "uinteger",
+                                "label": "Row number",
+                                "required": true
+                            },
+                            {
+                                "name": "tableFirstRow",
+                                "type": "select",
+                                "label": "Column range",
+                                "mappable": false,
+                                "required": true,
+                                "validate": {
+                                    "enum": [
+                                        "A1:Z1",
+                                        "A1:BZ1",
+                                        "A1:CZ1",
+                                        "A1:DZ1",
+                                        "A1:MZ1",
+                                        "A1:ZZ1"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "values",
+                                "label": "Values in columns",
+                                "type": "collection",
+                                "spec": [
+                                    {
+                                        "name": "0",
+                                        "label": "A",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "1",
+                                        "label": "B",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "2",
+                                        "label": "C",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "3",
+                                        "label": "D",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "4",
+                                        "label": "E",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "5",
+                                        "label": "F",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "6",
+                                        "label": "G",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "7",
+                                        "label": "H",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "8",
+                                        "label": "I",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "9",
+                                        "label": "J",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "10",
+                                        "label": "K",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "11",
+                                        "label": "L",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "12",
+                                        "label": "M",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "13",
+                                        "label": "N",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "14",
+                                        "label": "O",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "15",
+                                        "label": "P",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "16",
+                                        "label": "Q",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "17",
+                                        "label": "R",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "18",
+                                        "label": "S",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "19",
+                                        "label": "T",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "20",
+                                        "label": "U",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "21",
+                                        "label": "V",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "22",
+                                        "label": "W",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "23",
+                                        "label": "X",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "24",
+                                        "label": "Y",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "25",
+                                        "label": "Z",
+                                        "type": "text"
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "valueInputOption",
+                                "type": "select",
+                                "label": "Value input option",
+                                "default": "USER_ENTERED",
+                                "advanced": true,
+                                "editable": true,
+                                "required": true,
+                                "validate": {
+                                    "enum": [
+                                        "USER_ENTERED",
+                                        "RAW"
+                                    ]
+                                }
+                            }
+                        ]
+                    },
+                    "onerror": [
+                        {
+                            "id": 6,
+                            "module": "builtin:Ignore",
+                            "version": 1,
+                            "parameters": {},
+                            "mapper": {},
+                            "metadata": {
+                                "designer": {
+                                    "x": 1200,
+                                    "y": 300,
+                                    "name": "Continue Safely"
+                                },
+                                "restore": {}
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "module": "google-sheets:updateRow",
+            "version": 2,
+            "parameters": {
+                "__IMTCONN__": 13427632
+            },
+            "mapper": {
+                "mode": "map",
+                "valueInputOption": "USER_ENTERED",
+                "spreadsheetId": "{{1.`__SPREADSHEET_ID__`}}",
+                "sheetId": "{{1.`__SHEET__`}}",
+                "rowNumber": "{{1.`__ROW_NUMBER__`}}",
+                "tableFirstRow": "A1:Z1",
+                "values": {
+                    "6": "Sent",
+                    "7": "{{now}}",
+                    "8": "Not Started"
+                }
+            },
+            "metadata": {
+                "designer": {
+                    "x": 900,
+                    "y": 0,
+                    "name": "Mark Sent"
+                },
+                "restore": {
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "label": "Mithun's Google connection"
+                        }
+                    },
+                    "expect": {
+                        "mode": {
+                            "mode": "chose",
+                            "label": "Enter manually",
+                            "nested": [
+                                {
+                                    "help": "A spreadsheet ID can be extracted from its URL.\nFor example, the spreadsheet ID in the URL `https://docs.google.com/spreadsheets/d/abc1234567/edit#gid=0`  is `abc1234567`",
+                                    "name": "spreadsheetId",
+                                    "type": "text",
+                                    "label": "Spreadsheet ID",
+                                    "required": true
+                                },
+                                {
+                                    "help": "Enter a sheet name.",
+                                    "name": "sheetId",
+                                    "type": "text",
+                                    "label": "Sheet Name",
+                                    "required": true
+                                },
+                                {
+                                    "help": "Enter the row number.",
+                                    "name": "rowNumber",
+                                    "type": "uinteger",
+                                    "label": "Row number",
+                                    "required": true
+                                },
+                                {
+                                    "help": "Please select the column range you want to work with.",
+                                    "name": "tableFirstRow",
+                                    "type": "select",
+                                    "label": "Column range",
+                                    "options": [
+                                        {
+                                            "label": "A-Z",
+                                            "value": "A1:Z1",
+                                            "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                        },
+                                        {
+                                            "label": "A-BZ",
+                                            "value": "A1:BZ1",
+                                            "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                        },
+                                        {
+                                            "label": "A-CZ",
+                                            "value": "A1:CZ1",
+                                            "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                        },
+                                        {
+                                            "label": "A-DZ",
+                                            "value": "A1:DZ1",
+                                            "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                        },
+                                        {
+                                            "label": "A-MZ",
+                                            "value": "A1:MZ1",
+                                            "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                        },
+                                        {
+                                            "label": "A-ZZ",
+                                            "value": "A1:ZZ1",
+                                            "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                        }
+                                    ],
+                                    "mappable": false,
+                                    "required": true
+                                }
+                            ]
+                        },
+                        "tableFirstRow": {
+                            "mode": "chose",
+                            "label": "A-Z",
+                            "nested": "rpc://google-sheets@2/rpcSheetInput"
+                        },
+                        "valueInputOption": {
+                            "mode": "chose",
+                            "label": "User entered"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "mode",
+                        "type": "select",
+                        "label": "Search Method",
+                        "default": "select",
+                        "mappable": false,
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "select",
+                                "fromAll",
+                                "map"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "spreadsheetId",
+                        "type": "text",
+                        "label": "Spreadsheet ID",
+                        "required": true
+                    },
+                    {
+                        "name": "sheetId",
+                        "type": "text",
+                        "label": "Sheet Name",
+                        "required": true
+                    },
+                    {
+                        "name": "rowNumber",
+                        "type": "uinteger",
+                        "label": "Row number",
+                        "required": true
+                    },
+                    {
+                        "name": "tableFirstRow",
+                        "type": "select",
+                        "label": "Column range",
+                        "mappable": false,
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "A1:Z1",
+                                "A1:BZ1",
+                                "A1:CZ1",
+                                "A1:DZ1",
+                                "A1:MZ1",
+                                "A1:ZZ1"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "values",
+                        "label": "Values in columns",
+                        "type": "collection",
+                        "spec": [
+                            {
+                                "name": "0",
+                                "label": "A",
+                                "type": "text"
+                            },
+                            {
+                                "name": "1",
+                                "label": "B",
+                                "type": "text"
+                            },
+                            {
+                                "name": "2",
+                                "label": "C",
+                                "type": "text"
+                            },
+                            {
+                                "name": "3",
+                                "label": "D",
+                                "type": "text"
+                            },
+                            {
+                                "name": "4",
+                                "label": "E",
+                                "type": "text"
+                            },
+                            {
+                                "name": "5",
+                                "label": "F",
+                                "type": "text"
+                            },
+                            {
+                                "name": "6",
+                                "label": "G",
+                                "type": "text"
+                            },
+                            {
+                                "name": "7",
+                                "label": "H",
+                                "type": "text"
+                            },
+                            {
+                                "name": "8",
+                                "label": "I",
+                                "type": "text"
+                            },
+                            {
+                                "name": "9",
+                                "label": "J",
+                                "type": "text"
+                            },
+                            {
+                                "name": "10",
+                                "label": "K",
+                                "type": "text"
+                            },
+                            {
+                                "name": "11",
+                                "label": "L",
+                                "type": "text"
+                            },
+                            {
+                                "name": "12",
+                                "label": "M",
+                                "type": "text"
+                            },
+                            {
+                                "name": "13",
+                                "label": "N",
+                                "type": "text"
+                            },
+                            {
+                                "name": "14",
+                                "label": "O",
+                                "type": "text"
+                            },
+                            {
+                                "name": "15",
+                                "label": "P",
+                                "type": "text"
+                            },
+                            {
+                                "name": "16",
+                                "label": "Q",
+                                "type": "text"
+                            },
+                            {
+                                "name": "17",
+                                "label": "R",
+                                "type": "text"
+                            },
+                            {
+                                "name": "18",
+                                "label": "S",
+                                "type": "text"
+                            },
+                            {
+                                "name": "19",
+                                "label": "T",
+                                "type": "text"
+                            },
+                            {
+                                "name": "20",
+                                "label": "U",
+                                "type": "text"
+                            },
+                            {
+                                "name": "21",
+                                "label": "V",
+                                "type": "text"
+                            },
+                            {
+                                "name": "22",
+                                "label": "W",
+                                "type": "text"
+                            },
+                            {
+                                "name": "23",
+                                "label": "X",
+                                "type": "text"
+                            },
+                            {
+                                "name": "24",
+                                "label": "Y",
+                                "type": "text"
+                            },
+                            {
+                                "name": "25",
+                                "label": "Z",
+                                "type": "text"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "valueInputOption",
+                        "type": "select",
+                        "label": "Value input option",
+                        "default": "USER_ENTERED",
+                        "advanced": true,
+                        "editable": true,
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "USER_ENTERED",
+                                "RAW"
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    ],
+    "metadata": {
+        "instant": false,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "eu1.make.com",
+        "notes": []
+    }
+}
